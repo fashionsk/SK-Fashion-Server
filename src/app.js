@@ -21,9 +21,12 @@ const createApp = (auth) => {
     }));
 
     app.use(cookieParser());
-    app.use(express.json());
 
+    // Better Auth নিজে বডি পড়ে। express.json() আগে বসালে স্ট্রিম খালি হয়ে
+    // email/password undefined চলে যায় — লাইভে এই এররটাই আসছিল।
     app.all("/api/auth/*splat", toNodeHandler(auth));
+
+    app.use(express.json());
 
     app.use("/api/product", ProductRoute);
     app.use("/api/combo", ComboRoute);
